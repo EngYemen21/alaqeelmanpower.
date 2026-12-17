@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Country;
+use App\Models\RecruitmentStep;
 use App\Models\Service;
+use App\Models\WhyUsItem;
 use Illuminate\View\View;
 
 class PageController extends Controller
@@ -22,12 +24,14 @@ class PageController extends Controller
 
     public function steps(): View
     {
-        return view('pages.steps');
+        $steps = RecruitmentStep::active()->ordered()->get();
+        return view('pages.steps', compact('steps'));
     }
 
     public function whyUs(): View
     {
-        return view('pages.why-us');
+        $whyUsItems = WhyUsItem::active()->ordered()->get();
+        return view('pages.why-us', compact('whyUsItems'));
     }
 
     public function contact(): View

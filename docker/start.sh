@@ -27,15 +27,17 @@ php artisan storage:link --force || true
 # Run database migrations
 php artisan migrate --force
 
-# Seed initial data once if countries table is empty
-COUNTRY_COUNT=$(php -r '
+# Seed initial data if core tables are empty (idempotent via updateOrCreate)
+NEEDS_SEED=$(php -r '
 require "vendor/autoload.php";
 $app = require "bootstrap/app.php";
 $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
-try { echo App\Models\Country::count(); } catch (Throwable $e) { echo "0"; }
+try {
+    echo (App\Models\Country::count() === 0 || App\Models\RecruitmentStep::count() === 0 || App\Models\WhyUsItem::count() === 0) ? "1" : "0";
+} catch (Throwable $e) { echo "1"; }
 ')
 
-if [ "${COUNTRY_COUNT}" = "0" ]; then
+if [ "${NEEDS_SEED}" = "1" ]; then
     echo "Seeding initial website data..."
     php artisan db:seed --force
 fi

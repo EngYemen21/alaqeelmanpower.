@@ -6,10 +6,12 @@ use App\Models\Country;
 use App\Models\Cv;
 use App\Models\HeroSlide;
 use App\Models\Partner;
+use App\Models\RecruitmentStep;
 use App\Models\Service;
 use App\Models\SiteSetting;
 use App\Models\Testimonial;
 use App\Models\User;
+use App\Models\WhyUsItem;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -43,6 +45,9 @@ class DatabaseSeeder extends Seeder
             'logo_path' => ['images/logo.png', 'general'],
             'topbar_badge' => ['مكتب معتمد لدى منصة مساند', 'general'],
             'footer_about' => ['مكتب حمد عبدالله العقيل للاستقدام — حلول منظمة لاستقدام العمالة المنزلية بخطوات واضحة ومتابعة مستمرة، خدمتكم أولويتنا.', 'general'],
+            'hero_title_line1' => ['استقدام أسهل…', 'hero'],
+            'hero_title_line2' => ['وراحة أكثر لبيتك', 'hero'],
+            'hero_subtitle' => ['حلول منظمة لاستقدام العمالة المنزلية بخطوات واضحة، متابعة مستمرة، وتجربة أكثر راحة — من أول تواصل حتى وصول العاملة إلى منزلك.', 'hero'],
             'show_offers_section' => ['0', 'general'],
             'unified_phone' => ['920015350', 'contact'],
             'whatsapp_number' => ['966920015350', 'contact'],
@@ -350,6 +355,105 @@ class DatabaseSeeder extends Seeder
 
         foreach ($partners as $p) {
             Partner::updateOrCreate(['name' => $p['name']], $p);
+        }
+
+        // 9. خطوات الاستقدام
+        $steps = [
+            [
+                'title' => 'التواصل والاستشارة الأولية',
+                'description' => 'تواصل معنا اليوم واستفسر عن حلول استقدام العمالة المنزلية المناسبة لاحتياجك — استشارة أولية مجانية نفهم فيها طبيعة الأسرة وروتين المنزل اليومي.',
+                'duration_badge' => 'المدة: خلال يوم عمل واحد',
+                'show_on_home' => true,
+                'sort_order' => 1,
+            ],
+            [
+                'title' => 'تحديد المتطلبات واختيار العاملة',
+                'description' => 'نساعدك في اختيار الدولة والمواصفات المناسبة، ونعرض عليك سيراً ذاتية مرشحة تناسب طبيعة الأسرة — لكل منزل احتياجه الخاص.',
+                'duration_badge' => 'المدة: 1–3 أيام',
+                'show_on_home' => true,
+                'sort_order' => 2,
+            ],
+            [
+                'title' => 'التعاقد عبر منصة مساند',
+                'description' => 'ننجز التعاقد والإجراءات الرسمية عبر منصة مساند بوضوح وتنظيم — عقد موثق يحفظ حقوقك بإشراف وزارة الموارد البشرية.',
+                'duration_badge' => 'المدة: 1–2 يوم',
+                'show_on_home' => true,
+                'sort_order' => 3,
+            ],
+            [
+                'title' => 'إجراءات السفر والتأشيرة',
+                'description' => 'نتابع الفحص الطبي، التأشيرة، وحجز التذاكر في بلد العاملة — مع تحديثات مستمرة عن حالة الطلب في كل مرحلة.',
+                'duration_badge' => 'المدة: حسب الدولة (30–90 يوماً)',
+                'show_on_home' => false,
+                'sort_order' => 4,
+            ],
+            [
+                'title' => 'الوصول والمتابعة المستمرة',
+                'description' => 'الدعم لا يتوقف بعد تقديم الطلب — نبقى على تواصل للرد على الاستفسارات وتوضيح الحالة، حتى بعد وصول العاملة إلى منزلك.',
+                'duration_badge' => 'متابعة دائمة',
+                'show_on_home' => true,
+                'sort_order' => 5,
+            ],
+        ];
+
+        foreach ($steps as $step) {
+            RecruitmentStep::updateOrCreate(['title' => $step['title']], $step);
+        }
+
+        // 10. مميزات لماذا نحن
+        $whyUsItems = [
+            [
+                'title' => 'خطوات واضحة',
+                'short_description' => 'إجراءات منظمة تعرف فيها ماذا يحدث في كل مرحلة.',
+                'full_description' => 'إجراءات منظمة تعرف فيها ماذا يحدث في كل مرحلة — بدون غموض أو مفاجآت.',
+                'icon_class' => 'icon-diamond',
+                'show_on_home' => true,
+                'sort_order' => 1,
+            ],
+            [
+                'title' => 'متابعة مستمرة',
+                'short_description' => 'تحديثات دورية عن حالة الطلب حتى الوصول.',
+                'full_description' => 'تحديثات دورية عن حالة الطلب — من التعاقد حتى وصول العاملة إلى منزلك.',
+                'icon_class' => 'icon-circle',
+                'show_on_home' => true,
+                'sort_order' => 2,
+            ],
+            [
+                'title' => 'تواصل مهني',
+                'short_description' => 'ردود واضحة وقنوات تواصل سهلة طوال الرحلة.',
+                'full_description' => 'ردود واضحة وقنوات تواصل سهلة — نبقى على تواصل للرد على الاستفسارات في كل مرحلة.',
+                'icon_class' => 'icon-square',
+                'show_on_home' => true,
+                'sort_order' => 3,
+            ],
+            [
+                'title' => 'مرونة أكبر',
+                'short_description' => 'خيارات مناسبة تراعي احتياج كل منزل وميزانيته.',
+                'full_description' => 'خيارات مناسبة تراعي احتياج كل منزل وميزانيته — أكثر من دولة وأكثر من باقة.',
+                'icon_class' => 'icon-dots',
+                'show_on_home' => true,
+                'sort_order' => 4,
+            ],
+            [
+                'title' => 'اعتماد رسمي',
+                'short_description' => 'مكتب معتمد لدى منصة مساند وبترخيص وزارة الموارد البشرية.',
+                'full_description' => 'مكتب معتمد لدى منصة مساند وبترخيص وزارة الموارد البشرية والتنمية الاجتماعية.',
+                'icon_class' => 'icon-diamond-r',
+                'show_on_home' => false,
+                'sort_order' => 5,
+            ],
+            [
+                'title' => 'أسعار واضحة',
+                'short_description' => 'سعر معروف من البداية يشمل الإجراءات الأساسية بدون رسوم مخفية.',
+                'full_description' => 'سعر معروف من البداية يشمل الإجراءات الأساسية — بدون رسوم مخفية.',
+                'icon_class' => 'icon-diamond-o',
+                'show_on_home' => false,
+                'sort_order' => 6,
+            ],
+        ];
+
+        foreach ($whyUsItems as $item) {
+            WhyUsItem::updateOrCreate(['title' => $item['title']], $item);
         }
     }
 }

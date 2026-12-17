@@ -7,11 +7,11 @@
 <section id="top" class="section container split split-hero" style="padding-top: 52px; padding-bottom: 84px">
   <div class="fade-up">
     <h1 style="font-family: var(--font-head); font-weight: 800; font-size: clamp(29px, 7vw, 58px); line-height:0.5; margin: 0 0 20px; color: var(--dark)">
-      استقدام أسهل…<br>
-      <p style="color: var(--gold); ">وراحة أكثر لبيتك</p>
+      {{ $site['hero_title_line1'] }}<br>
+      <p style="color: var(--gold); ">{{ $site['hero_title_line2'] }}</p>
     </h1>
     <p style="font-size: 17px; line-height: 2; color: var(--muted); margin: 0 0 36px; max-width: 520px">
-      حلول منظمة لاستقدام العمالة المنزلية بخطوات واضحة، متابعة مستمرة، وتجربة أكثر راحة — من أول تواصل حتى وصول العاملة إلى منزلك.
+      {{ $site['hero_subtitle'] }}
     </p>
     <div class="hero-cta">
       <a href="#contact" class="btn-gold">ابدأ طلبك اليوم</a>
@@ -147,22 +147,12 @@
       <h2 style="font-family: var(--font-head); font-weight: 800; font-size:22px; line-height:2; margin: 0 0 16px; color: var(--cream)">لأن الوقت مهم… التنظيم يصنع الفرق</h2>
       <p style="color: var(--dark-text); font-size: 16px; line-height: 2; margin: 0 0 40px">متابعة مستمرة وتنسيق منظم يساعدانك على إنجاز الطلب بسلاسة ووضوح.</p>
       <div style="display: grid; gap: 22px">
+        @foreach($steps as $index => $step)
         <div style="display: flex; gap: 18px; align-items: flex-start">
-          <div style="min-width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--gold-light); color: var(--gold-light); display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-weight: 700; font-size: 18px">1</div>
-          <div><div style="font-weight: 700; font-size: 17px; color: var(--cream); margin-bottom: 4px">تأكيد الطلب والاستشارة</div><div style="font-size: 14px; color: var(--dark-text); line-height: 1.9">تواصل معنا واستفسر عن حلول الاستقدام المناسبة لاحتياجك.</div></div>
+          <div style="min-width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--gold-light); color: var(--gold-light); display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-weight: 700; font-size: 18px">{{ $index + 1 }}</div>
+          <div><div style="font-weight: 700; font-size: 17px; color: var(--cream); margin-bottom: 4px">{{ $step->title }}</div><div style="font-size: 14px; color: var(--dark-text); line-height: 1.9">{{ $step->description }}</div></div>
         </div>
-        <div style="display: flex; gap: 18px; align-items: flex-start">
-          <div style="min-width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--gold-light); color: var(--gold-light); display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-weight: 700; font-size: 18px">2</div>
-          <div><div style="font-weight: 700; font-size: 17px; color: var(--cream); margin-bottom: 4px">تحديد المتطلبات واختيار العاملة</div><div style="font-size: 14px; color: var(--dark-text); line-height: 1.9">نساعدك في اختيار الدولة والمواصفات المناسبة لطبيعة الأسرة.</div></div>
-        </div>
-        <div style="display: flex; gap: 18px; align-items: flex-start">
-          <div style="min-width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--gold-light); color: var(--gold-light); display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-weight: 700; font-size: 18px">3</div>
-          <div><div style="font-weight: 700; font-size: 17px; color: var(--cream); margin-bottom: 4px">ترتيب إجراءات الاستقدام</div><div style="font-size: 14px; color: var(--dark-text); line-height: 1.9">ننجز التعاقد والإجراءات عبر منصة مساند بوضوح وتنظيم في كل خطوة.</div></div>
-        </div>
-        <div style="display: flex; gap: 18px; align-items: flex-start">
-          <div style="min-width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--gold-light); color: var(--gold-light); display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-weight: 700; font-size: 18px">4</div>
-          <div><div style="font-weight: 700; font-size: 17px; color: var(--cream); margin-bottom: 4px">متابعة ما بعد الوصول</div><div style="font-size: 14px; color: var(--dark-text); line-height: 1.9">الدعم لا يتوقف بعد تقديم الطلب — نبقى على تواصل للرد على الاستفسارات وتوضيح الحالة في كل مرحلة.</div></div>
-        </div>
+        @endforeach
       </div>
     </div>
   </div>
@@ -175,22 +165,12 @@
     <h2 style="font-family: var(--font-head); font-weight: 800; font-size:20px; margin: 0 0 16px; color: var(--dark)">تجربة أكثر مهنيةً واطمئناناً</h2>
     <p style="color: var(--muted); font-size: 16px; line-height: 2; margin: 0 0 36px">من أول تواصل حتى متابعة الطلب، نحرص على الوضوح والتنظيم في كل خطوة.</p>
     <div class="grid-2" style="gap: 18px">
+      @foreach($whyUsItems as $item)
       <div class="card card-light" style="border-radius: 16px; padding: 22px">
-        <div style="font-weight: 700; font-size: 16px; color: var(--dark); margin-bottom: 6px; display: flex; align-items: center; gap: 8px"><span class="diamond" style="width: 8px; height: 8px; background: var(--gold)"></span> خطوات واضحة</div>
-        <div style="font-size: 13.5px; color: var(--muted); line-height: 1.8">إجراءات منظمة تعرف فيها ماذا يحدث في كل مرحلة.</div>
+        <div style="font-weight: 700; font-size: 16px; color: var(--dark); margin-bottom: 6px; display: flex; align-items: center; gap: 8px"><span class="diamond" style="width: 8px; height: 8px; background: var(--gold)"></span> {{ $item->title }}</div>
+        <div style="font-size: 13.5px; color: var(--muted); line-height: 1.8">{{ $item->short_description }}</div>
       </div>
-      <div class="card card-light" style="border-radius: 16px; padding: 22px">
-        <div style="font-weight: 700; font-size: 16px; color: var(--dark); margin-bottom: 6px; display: flex; align-items: center; gap: 8px"><span class="diamond" style="width: 8px; height: 8px; background: var(--gold)"></span> متابعة مستمرة</div>
-        <div style="font-size: 13.5px; color: var(--muted); line-height: 1.8">تحديثات دورية عن حالة الطلب حتى الوصول.</div>
-      </div>
-      <div class="card card-light" style="border-radius: 16px; padding: 22px">
-        <div style="font-weight: 700; font-size: 16px; color: var(--dark); margin-bottom: 6px; display: flex; align-items: center; gap: 8px"><span class="diamond" style="width: 8px; height: 8px; background: var(--gold)"></span> تواصل مهني</div>
-        <div style="font-size: 13.5px; color: var(--muted); line-height: 1.8">ردود واضحة وقنوات تواصل سهلة طوال الرحلة.</div>
-      </div>
-      <div class="card card-light" style="border-radius: 16px; padding: 22px">
-        <div style="font-weight: 700; font-size: 16px; color: var(--dark); margin-bottom: 6px; display: flex; align-items: center; gap: 8px"><span class="diamond" style="width: 8px; height: 8px; background: var(--gold)"></span> مرونة أكبر</div>
-        <div style="font-size: 13.5px; color: var(--muted); line-height: 1.8">خيارات مناسبة تراعي احتياج كل منزل وميزانيته.</div>
-      </div>
+      @endforeach
     </div>
   </div>
   <div class="framed">

@@ -12,60 +12,23 @@
 
 <!-- الخط الزمني -->
 <section class="section container-sm" style="padding-top: 80px; padding-bottom: 80px">
+  @foreach($steps as $index => $step)
   <div class="timeline-item">
     <div class="timeline-rail">
-      <div class="timeline-num filled">1</div>
-      <div class="timeline-line"></div>
+      <div class="timeline-num {{ $index === 0 ? 'filled' : '' }}">{{ $index + 1 }}</div>
+      @unless($loop->last)
+        <div class="timeline-line"></div>
+      @endunless
     </div>
-    <div class="timeline-body">
-      <h3>التواصل والاستشارة الأولية</h3>
-      <p>تواصل معنا اليوم واستفسر عن حلول استقدام العمالة المنزلية المناسبة لاحتياجك — استشارة أولية مجانية نفهم فيها طبيعة الأسرة وروتين المنزل اليومي.</p>
-      <span class="pill">المدة: خلال يوم عمل واحد</span>
-    </div>
-  </div>
-  <div class="timeline-item">
-    <div class="timeline-rail">
-      <div class="timeline-num">2</div>
-      <div class="timeline-line"></div>
-    </div>
-    <div class="timeline-body">
-      <h3>تحديد المتطلبات واختيار العاملة</h3>
-      <p>نساعدك في اختيار الدولة والمواصفات المناسبة، ونعرض عليك سيراً ذاتية مرشحة تناسب طبيعة الأسرة — لكل منزل احتياجه الخاص.</p>
-      <span class="pill">المدة: 1–3 أيام</span>
+    <div class="timeline-body" @if($loop->last) style="padding-bottom: 0" @endif>
+      <h3>{{ $step->title }}</h3>
+      <p>{{ $step->description }}</p>
+      @if($step->duration_badge)
+        <span class="pill">{{ $step->duration_badge }}</span>
+      @endif
     </div>
   </div>
-  <div class="timeline-item">
-    <div class="timeline-rail">
-      <div class="timeline-num">3</div>
-      <div class="timeline-line"></div>
-    </div>
-    <div class="timeline-body">
-      <h3>التعاقد عبر منصة مساند</h3>
-      <p>ننجز التعاقد والإجراءات الرسمية عبر منصة مساند بوضوح وتنظيم — عقد موثق يحفظ حقوقك بإشراف وزارة الموارد البشرية.</p>
-      <span class="pill">المدة: 1–2 يوم</span>
-    </div>
-  </div>
-  <div class="timeline-item">
-    <div class="timeline-rail">
-      <div class="timeline-num">4</div>
-      <div class="timeline-line"></div>
-    </div>
-    <div class="timeline-body">
-      <h3>إجراءات السفر والتأشيرة</h3>
-      <p>نتابع الفحص الطبي، التأشيرة، وحجز التذاكر في بلد العاملة — مع تحديثات مستمرة عن حالة الطلب في كل مرحلة.</p>
-      <span class="pill">المدة: حسب الدولة (30–90 يوماً)</span>
-    </div>
-  </div>
-  <div class="timeline-item">
-    <div class="timeline-rail">
-      <div class="timeline-num">5</div>
-    </div>
-    <div class="timeline-body" style="padding-bottom: 0">
-      <h3>الوصول والمتابعة المستمرة</h3>
-      <p>الدعم لا يتوقف بعد تقديم الطلب — نبقى على تواصل للرد على الاستفسارات وتوضيح الحالة، حتى بعد وصول العاملة إلى منزلك.</p>
-      <span class="pill">متابعة دائمة</span>
-    </div>
-  </div>
+  @endforeach
 </section>
 
 <!-- المتطلبات -->

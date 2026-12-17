@@ -28,36 +28,13 @@
   <div class="container">
     <h2 class="section-title" style="font-size: clamp(26px, 2.6vw, 34px); text-align: center; margin-bottom: 48px">ما الذي يميز تجربتنا؟</h2>
     <div class="grid-3">
+      @foreach($whyUsItems as $item)
       <div class="card card-lift" style="padding: 32px 28px">
-        <div class="card-icon" style="margin-bottom: 18px"><span class="icon-diamond"></span></div>
-        <h3>خطوات واضحة</h3>
-        <p>إجراءات منظمة تعرف فيها ماذا يحدث في كل مرحلة — بدون غموض أو مفاجآت.</p>
+        <div class="card-icon" style="margin-bottom: 18px"><span class="{{ $item->icon_class ?: 'icon-diamond' }}"></span></div>
+        <h3>{{ $item->title }}</h3>
+        <p>{{ $item->full_description ?: $item->short_description }}</p>
       </div>
-      <div class="card card-lift" style="padding: 32px 28px">
-        <div class="card-icon" style="margin-bottom: 18px"><span class="icon-circle"></span></div>
-        <h3>متابعة مستمرة</h3>
-        <p>تحديثات دورية عن حالة الطلب — من التعاقد حتى وصول العاملة إلى منزلك.</p>
-      </div>
-      <div class="card card-lift" style="padding: 32px 28px">
-        <div class="card-icon" style="margin-bottom: 18px"><span class="icon-square"></span></div>
-        <h3>تواصل مهني</h3>
-        <p>ردود واضحة وقنوات تواصل سهلة — نبقى على تواصل للرد على الاستفسارات في كل مرحلة.</p>
-      </div>
-      <div class="card card-lift" style="padding: 32px 28px">
-        <div class="card-icon" style="margin-bottom: 18px"><span class="icon-dots"></span></div>
-        <h3>مرونة أكبر</h3>
-        <p>خيارات مناسبة تراعي احتياج كل منزل وميزانيته — أكثر من دولة وأكثر من باقة.</p>
-      </div>
-      <div class="card card-lift" style="padding: 32px 28px">
-        <div class="card-icon" style="margin-bottom: 18px"><span class="icon-diamond-r"></span></div>
-        <h3>اعتماد رسمي</h3>
-        <p>مكتب معتمد لدى منصة مساند وبترخيص وزارة الموارد البشرية والتنمية الاجتماعية.</p>
-      </div>
-      <div class="card card-lift" style="padding: 32px 28px">
-        <div class="card-icon" style="margin-bottom: 18px"><span class="icon-diamond-o"></span></div>
-        <h3>أسعار واضحة</h3>
-        <p>سعر معروف من البداية يشمل الإجراءات الأساسية — بدون رسوم مخفية.</p>
-      </div>
+      @endforeach
     </div>
   </div>
 </section>

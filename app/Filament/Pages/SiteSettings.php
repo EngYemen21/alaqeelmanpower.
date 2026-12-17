@@ -36,8 +36,12 @@ class SiteSettings extends Page implements HasForms
         $this->form->fill([
             'site_name' => $map['site_name'] ?? 'مكتب حمد عبدالله العقيل للاستقدام',
             'site_short_name' => $map['site_short_name'] ?? 'مكتب حمد العقيل للاستقدام',
+            'logo_upload' => (! empty($map['logo_path']) && ! str_starts_with($map['logo_path'], 'images/')) ? $map['logo_path'] : null,
             'topbar_badge' => $map['topbar_badge'] ?? 'مكتب معتمد لدى منصة مساند',
             'footer_about' => $map['footer_about'] ?? '',
+            'hero_title_line1' => $map['hero_title_line1'] ?? 'استقدام أسهل…',
+            'hero_title_line2' => $map['hero_title_line2'] ?? 'وراحة أكثر لبيتك',
+            'hero_subtitle' => $map['hero_subtitle'] ?? 'حلول منظمة لاستقدام العمالة المنزلية بخطوات واضحة، متابعة مستمرة، وتجربة أكثر راحة — من أول تواصل حتى وصول العاملة إلى منزلك.',
             'show_offers_section' => ($map['show_offers_section'] ?? '0') === '1',
             'unified_phone' => $map['unified_phone'] ?? '920015350',
             'whatsapp_number' => $map['whatsapp_number'] ?? '966920015350',
@@ -55,7 +59,7 @@ class SiteSettings extends Page implements HasForms
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('الهوية العامة')
+                Forms\Components\Section::make('الهوية العامة والشعار')
                     ->columns(2)
                     ->schema([
                         Forms\Components\TextInput::make('site_name')
@@ -64,6 +68,12 @@ class SiteSettings extends Page implements HasForms
                         Forms\Components\TextInput::make('site_short_name')
                             ->label('الاسم المختصر (لعناوين الصفحات)')
                             ->required(),
+                        Forms\Components\FileUpload::make('logo_upload')
+                            ->label('تغيير شعار الموقع (اتركه فارغاً للإبقاء على الشعار الحالي)')
+                            ->image()
+                            ->directory('branding')
+                            ->disk('public')
+                            ->columnSpanFull(),
                         Forms\Components\TextInput::make('topbar_badge')
                             ->label('نص الشريط العلوي')
                             ->columnSpanFull(),
@@ -74,6 +84,21 @@ class SiteSettings extends Page implements HasForms
                         Forms\Components\Toggle::make('show_offers_section')
                             ->label('إظهار قسم "عروض الصيف" في الصفحة الرئيسية')
                             ->helperText('فعّل هذا الخيار لإظهار باقات العروض الموسمية تلقائياً في الصفحة الرئيسية.'),
+                    ]),
+
+                Forms\Components\Section::make('نصوص الهيرو (الواجهة الرئيسية)')
+                    ->columns(2)
+                    ->schema([
+                        Forms\Components\TextInput::make('hero_title_line1')
+                            ->label('العنوان الرئيسي — السطر الأول')
+                            ->required(),
+                        Forms\Components\TextInput::make('hero_title_line2')
+                            ->label('العنوان الرئيسي — السطر الثاني (الذهبي)')
+                            ->required(),
+                        Forms\Components\Textarea::make('hero_subtitle')
+                            ->label('الوصف الترحيبي أسفل العنوان')
+                            ->rows(3)
+                            ->columnSpanFull(),
                     ]),
 
                 Forms\Components\Section::make('بيانات التواصل')
@@ -124,6 +149,9 @@ class SiteSettings extends Page implements HasForms
             'site_short_name' => 'general',
             'topbar_badge' => 'general',
             'footer_about' => 'general',
+            'hero_title_line1' => 'hero',
+            'hero_title_line2' => 'hero',
+            'hero_subtitle' => 'hero',
             'show_offers_section' => 'general',
             'unified_phone' => 'contact',
             'whatsapp_number' => 'contact',
@@ -138,6 +166,10 @@ class SiteSettings extends Page implements HasForms
 
         foreach ($groups as $key => $group) {
             SiteSetting::setValue($key, $state[$key] ?? '', $group);
+        }
+
+        if (! empty($state['logo_upload'])) {
+            SiteSetting::setValue('logo_path', $state['logo_upload'], 'general');
         }
 
         Notification::make()

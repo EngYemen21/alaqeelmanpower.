@@ -1,0 +1,41 @@
+databases:
+  - name: alaqeelmanpower-db
+    databaseName: alaqeelmanpower
+    user: alaqeel_user
+    plan: free
+    region: frankfurt
+
+services:
+  - type: web
+    name: alaqeelmanpower
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: "مكتب حمد العقيل للاستقدام"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_LOCALE
+        value: ar
+      - key: APP_FALLBACK_LOCALE
+        value: ar
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: APP_KEY
+        generateValue: true
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: alaqeelmanpower-db
+          property: connectionString

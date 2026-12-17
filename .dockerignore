@@ -1,0 +1,14 @@
+/vendor
+/node_modules
+/public/hot
+/public/storage
+/storage/*.key
+/storage/logs/*
+/database/*.sqlite
+/.git
+/.claude
+.env
+.env.*
+!.env.example
+README.md
+tests/
